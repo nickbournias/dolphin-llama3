@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dolphin Local Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Conversation controls">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">D</div>
+          <div>
+            <p class="eyebrow">Local model</p>
+            <h1>Dolphin</h1>
+          </div>
+        </div>
+
+        <button class="new-chat" id="newChatButton" type="button">
+          <span aria-hidden="true">+</span>
+          New chat
+        </button>
+
+        <div class="status-panel">
+          <div class="status-row">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>Ollama bridge</span>
+          </div>
+          <strong id="modelName">dolphin-llama3</strong>
+          <p>Running through your local backend on this Mac.</p>
+        </div>
+
+        <div class="quick-prompts" aria-label="Prompt shortcuts">
+          <button type="button" data-prompt="Give me a crisp plan for building this local chat app into a useful daily assistant.">Build plan</button>
+          <button type="button" data-prompt="Explain what happens between my browser, backend, Ollama, and the local model in plain English.">Explain stack</button>
+          <button type="button" data-prompt="Draft a refined system prompt for a helpful local coding and writing assistant.">System prompt</button>
+        </div>
+      </aside>
+
+      <main class="chat-stage">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Private local chat</p>
+            <h2>Ask your MacBook’s model anything</h2>
+          </div>
+          <div class="chip" id="connectionChip">Ready</div>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite">
+          <div class="welcome">
+            <p class="eyebrow">Start here</p>
+            <h3>What should Dolphin help with?</h3>
+            <p>Messages stay on your machine and route through Ollama at localhost.</p>
+          </div>
+        </section>
+
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Message Dolphin..." autocomplete="off"></textarea>
+          <button id="sendButton" type="submit" aria-label="Send message">
+            <span aria-hidden="true">↑</span>
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+#!/bin/zsh
+
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$APP_DIR/../../.." && pwd)"
+URL="http://127.0.0.1:3001"
+LOG_DIR="$PROJECT_DIR/.logs"
+PID_FILE="$LOG_DIR/dolphin-local-chat.pid"
+
+mkdir -p "$LOG_DIR"
+
+cd "$PROJECT_DIR" || exit 1
+
+if ! /usr/bin/curl -fsS --max-time 1 "$URL" >/dev/null 2>&1; then
+  if command -v node >/dev/null 2>&1; then
+    nohup node server/index.js > "$LOG_DIR/dolphin-local-chat.log" 2>&1 &
+    echo $! > "$PID_FILE"
+  else
+    /usr/bin/osascript -e 'display dialog "Node.js is required to run Dolphin Local Chat." buttons {"OK"} default button "OK"'
+    exit 1
+  fi
+fi
+
+sleep 1
+/usr/bin/open "$URL"
